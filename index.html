@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOYPERSIA — Artist · Producer · Melbourne</title>
+    <meta name="description" content="boypersia — artist, producer and DJ from Melbourne, Australia. Original beats for license, debut album VISIONARY arriving 2026.">
+    <meta name="keywords" content="boypersia, Melbourne producer, beat store, electronic music, hip hop beats, analog production, VISIONARY">
+    <meta property="og:title" content="BOYPERSIA">
+    <meta property="og:description" content="Artist · Producer · Melbourne. Exclusive beat licenses. Debut album VISIONARY incoming.">
+    <meta property="og:url" content="https://boypersia.netlify.app">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://boypersia.netlify.app/og-image.jpg">
+    <meta name="twitter:image" content="https://boypersia.netlify.app/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BOYPERSIA">
+    <meta name="twitter:description" content="Artist · Producer · Melbourne · THE VAULT — exclusive beat licenses">
+    <meta name="theme-color" content="#060608">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://boypersia.netlify.app">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<div id="scroll-progress"></div>
+
+<nav id="nav">
+    <a href="#home" class="nav-logo">BOYPERSIA</a>
+    <ul class="nav-links">
+        <li><a href="#release" class="nav-transmission">● Transmission</a></li>
+        <li><a href="#beats" class="nav-link">Vault</a></li>
+        <li><a href="#shows" class="nav-link">Shows</a></li>
+        <li><a href="#merch" class="nav-link">Merch</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="https://www.instagram.com/boypersiaaa/" target="_blank" rel="noopener" class="nav-ig nav-link">@boypersiaaa</a></li>
+    </ul>
+</nav>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section id="home">
+    <div class="hero-glow"></div>
+    <div class="hero-crosshair-h"></div>
+    <div class="hero-crosshair-v"></div>
+    <div class="hero-frame">
+        <div class="hero-frame-tr"></div>
+        <div class="hero-frame-bl"></div>
+    </div>
+
+    <!-- OSCILLOSCOPE MONITOR -->
+    <div class="osc-wrap">
+        <div class="osc-bezel">
+            <div class="osc-bezel-top">
+                <span class="osc-label">WAVEFORM·MONITOR</span>
+                <span class="osc-label osc-label-right">CH·01 ●</span>
+            </div>
+            <canvas id="osc-canvas" class="osc-canvas"></canvas>
+            <div class="osc-bezel-bottom">
+                <span class="osc-tick">TIME/DIV</span>
+                <span class="osc-tick">VOLTS/DIV</span>
+                <span class="osc-tick osc-tick-right">BOYPERSIA</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LINNDRUM MACHINE PANEL -->
+    <div class="ld-wrap">
+        <div class="ld-machine">
+            <div class="ld-header">
+                <div class="ld-brand">LIN<span class="ld-brand-hi">N</span> DRUM</div>
+                <div class="ld-display">
+                    <span class="ld-display-name">BOYPERSIA</span>
+                    <span class="ld-display-dot">●</span>
+                    <span class="ld-display-mode">RECORD</span>
+                </div>
+                <div class="ld-knobs">
+                    <div class="ld-knob"><div class="ld-knob-mark"></div><span>TEMPO</span></div>
+                    <div class="ld-knob"><div class="ld-knob-mark"></div><span>LEVEL</span></div>
+                    <div class="ld-knob"><div class="ld-knob-mark"></div><span>TUNE</span></div>
+                </div>
+            </div>
+            <div class="ld-pad-grid" id="ld-pad-grid">
+                <button class="ld-pad"          data-inst="BASS DRUM"  onclick="ldPadHit(this)">BD</button>
+                <button class="ld-pad"          data-inst="SNARE DRUM" onclick="ldPadHit(this)">SD</button>
+                <button class="ld-pad ld-red"   data-inst="HI-HAT CL"  onclick="ldPadHit(this)">CH</button>
+                <button class="ld-pad ld-red"   data-inst="HI-HAT OP"  onclick="ldPadHit(this)">OH</button>
+                <button class="ld-pad ld-white" data-inst="CLAP"       onclick="ldPadHit(this)">CL</button>
+                <button class="ld-pad"          data-inst="COWBELL"    onclick="ldPadHit(this)">CB</button>
+                <button class="ld-pad"          data-inst="LOW TOM"    onclick="ldPadHit(this)">T1</button>
+                <button class="ld-pad"          data-inst="HIGH TOM"   onclick="ldPadHit(this)">T2</button>
+                <button class="ld-pad ld-orange" data-inst="CONGA LO"  onclick="ldPadHit(this)">CL</button>
+                <button class="ld-pad ld-orange" data-inst="CONGA HI"  onclick="ldPadHit(this)">CH</button>
+                <button class="ld-pad"          data-inst="RIDE"       onclick="ldPadHit(this)">RD</button>
+                <button class="ld-pad"          data-inst="CRASH"      onclick="ldPadHit(this)">CR</button>
+                <button class="ld-pad ld-white" data-inst="CABASA"     onclick="ldPadHit(this)">CA</button>
+                <button class="ld-pad"          data-inst="TAMB"       onclick="ldPadHit(this)">TB</button>
+                <button class="ld-pad"          data-inst="MARACAS"    onclick="ldPadHit(this)">MA</button>
+                <button class="ld-pad ld-red"   data-inst="HANDCLAP"   onclick="ldPadHit(this)">HC</button>
+            </div>
+            <div class="ld-footer-rail">
+                <div class="ld-step-row" id="ld-steps">
+                    <!-- 16 step LEDs generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-index">
+        Artist · Producer<br>
+        Melbourne, AU<br>
+        Era III
+    </div>
+
+    <div class="hero-sidebar">
+        <div class="hero-sidebar-item">Origin — <span>Melbourne</span></div>
+        <div class="hero-sidebar-item">Active — <span>2016–</span></div>
+        <div class="hero-sidebar-item">Era — <span>III</span></div>
+    </div>
+
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+    </div>
+
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="hero-title-solid">BOY</span>
+            <span class="hero-title-outline">PERSIA</span>
+        </h1>
+        <div class="hero-footer">
+            <div class="hero-footer-left">
+                <div class="hero-tagline">Artist · Producer</div>
+                <div class="hero-origin">Melbourne, Australia</div>
+            </div>
+            <div class="hero-year">
+                <div class="hero-year-label">Since</div>
+                <div class="hero-year-num">2016</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ MARQUEE ══════════════════════ -->
+<div class="marquee-strip">
+    <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<div class="baroque-divider"><div class="baroque-divider-gem">///</div></div>
+
+<!-- ══════════════════════ TRANSMISSION ══════════════════════ -->
+<section id="release">
+    <div class="sec-label" data-num="00">
+        <span class="sec-num">00</span>
+        Transmission
+    </div>
+
+    <div class="classified-stamp">CLASSIFIED</div>
+
+    <div class="classified-grid">
+        <div class="classified-key">ORIGIN_CODE</div>
+        <div class="classified-val hi">BOYPERSIA // MEL-AU</div>
+
+        <div class="classified-key">PROJECT_ID</div>
+        <div class="classified-val hi">VISIONARY</div>
+
+        <div class="classified-key">TRANSMISSION</div>
+        <div class="classified-val"><span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+
+        <div class="classified-key">COLLABORATORS</div>
+        <div class="classified-val"><span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+
+        <div class="classified-key">FORMAT</div>
+        <div class="classified-val"><span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+
+        <div class="classified-key">DATE_OF_RELEASE</div>
+        <div class="classified-val"><span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+
+        <div class="classified-key">CLEARANCE</div>
+        <div class="classified-val">PENDING</div>
+
+        <div class="classified-key">STATUS</div>
+        <div class="classified-val hi">INBOUND</div>
+    </div>
+
+    <div class="classified-static">
+        <div class="classified-static-dot"></div>
+        <div class="classified-cursor">SYS &gt; awaiting_clearance</div>
+    </div>
+
+    <div class="classified-visionary">VISIONARY</div>
+</section>
+
+<div class="baroque-divider"><div class="baroque-divider-gem">///</div></div>
+
+<!-- ══════════════════════ BEAT STORE ══════════════════════ -->
+<section id="beats">
+    <div class="sec-label" data-num="01">
+        <span class="sec-num">01</span>
+        Beat Store
+    </div>
+
+    <div class="store-header">
+        <div class="store-title">THE<br>VAULT</div>
+        <div class="store-subtitle">
+            Original productions. Limited licenses.<br>
+            One collector per exclusive. Bid to claim —<br>
+            the highest valuation at close wins.
+        </div>
+    </div>
+
+    <div class="beats-header">
+        <div>#</div>
+        <div>Asset</div>
+        <div>BPM</div>
+        <div>Key</div>
+        <div>Duration</div>
+        <div>Valuation</div>
+        <div>Closing</div>
+        <div></div>
+    </div>
+
+    <div id="beats-list"></div>
+
+    <div class="admin-row">
+        <button class="admin-toggle-btn" onclick="handleAdminToggle()">↗ Admin</button>
+    </div>
+
+    <div class="admin-auth-box" id="admin-auth-box">
+        <div class="admin-auth-lbl">Admin Access</div>
+        <div class="admin-auth-row">
+            <input type="password" class="admin-pw-input" id="admin-pw" placeholder="Password"
+                onkeydown="if(event.key==='Enter') checkPw()">
+            <button class="admin-pw-btn" onclick="checkPw()">Enter</button>
+        </div>
+        <div class="admin-pw-err" id="pw-err">Incorrect</div>
+    </div>
+
+    <div class="admin-panel" id="admin-panel">
+        <div class="admin-panel-title">Upload Beat</div>
+        <form class="admin-form" onsubmit="addBeat(event)">
+            <div class="af">
+                <label>Beat Title</label>
+                <input id="a-title" placeholder="VOID_001" required>
+            </div>
+            <div class="af">
+                <label>Genre Tags (comma separated)</label>
+                <input id="a-tags" placeholder="Dark, 80s, Analog">
+            </div>
+            <div class="af">
+                <label>BPM</label>
+                <input id="a-bpm" type="number" placeholder="128" required>
+            </div>
+            <div class="af">
+                <label>Key</label>
+                <input id="a-key" placeholder="Am">
+            </div>
+            <div class="af">
+                <label>Duration</label>
+                <input id="a-dur" placeholder="3:42">
+            </div>
+            <div class="af">
+                <label>Starting Bid ($USD)</label>
+                <input id="a-bid" type="number" placeholder="200" required>
+            </div>
+            <div class="af">
+                <label>Auction Duration (hours)</label>
+                <input id="a-hours" type="number" placeholder="72" required>
+            </div>
+            <div class="af">
+                <label>License Type</label>
+                <select id="a-license">
+                    <option value="Exclusive">Exclusive</option>
+                    <option value="Non-Exclusive">Non-Exclusive</option>
+                    <option value="Lease">Lease</option>
+                </select>
+            </div>
+            <div class="af">
+                <label>Buy Now Price ($USD, optional)</label>
+                <input id="a-buynow" type="number" placeholder="leave blank for auction only">
+            </div>
+            <div class="af span2">
+                <label>Audio URL (direct link — host on SoundCloud, Dropbox, or any public URL)</label>
+                <input id="a-url" placeholder="https://soundcloud.com/boypersia/track-name">
+            </div>
+            <button type="submit" class="admin-submit-btn">+ Add Beat to Store</button>
+        </form>
+
+        <div class="admin-remove-section">
+            <div class="admin-remove-title">Remove Beats</div>
+            <div id="admin-remove-list"></div>
+        </div>
+    </div>
+</section>
+
+<div class="baroque-divider"><div class="baroque-divider-gem">///</div></div>
+
+<!-- ══════════════════════ SHOWS ══════════════════════ -->
+<section id="shows">
+    <div class="sec-label" data-num="02">
+        <span class="sec-num">02</span>
+        Shows
+    </div>
+
+    <div class="shows-header">
+        <div class="shows-title">LIVE<br>TRANSMISSION</div>
+        <div class="shows-sub">
+            Upcoming performances.<br>
+            RSVP for pop-up interest list.
+        </div>
+    </div>
+
+    <div class="shows-cols-head">
+        <span>Date</span>
+        <span>City</span>
+        <span>Venue</span>
+        <span></span>
+    </div>
+
+    <div id="shows-list"></div>
+
+    <div class="shows-cal-row">
+        <div class="shows-cal-lbl">// Also on Songkick</div>
+        <a class="shows-cal-link" href="https://www.songkick.com/artists/boypersia" target="_blank" rel="noopener">→ Follow on Songkick</a>
+    </div>
+</section>
+
+<div class="baroque-divider"><div class="baroque-divider-gem">///</div></div>
+
+<!-- ══════════════════════ MERCH ══════════════════════ -->
+<section id="merch">
+    <div class="sec-label" data-num="03">
+        <span class="sec-num">03</span>
+        Object
+    </div>
+
+    <div id="merch-product"></div>
+</section>
+
+<div class="baroque-divider"><div class="baroque-divider-gem">///</div></div>
+
+<!-- ══════════════════════ ABOUT ══════════════════════ -->
+<section id="about">
+    <div class="sec-label" data-num="04">
+        <span class="sec-num">04</span>
+        About
+    </div>
+
+    <div class="about-layout">
+        <div>
+            <div class="about-manifesto">
+                BUILDING<br>
+                <span class="ghost">ERAS</span><br>
+                NOT<br>
+                <span class="ghost">TRENDS</span>
+            </div>
+        </div>
+        <div class="about-body">
+            <p class="about-para">
+                boypersia is an artist and producer from Melbourne. He first broke through at 15. Formerly AMINA, then heyamina — the names changed, the vision sharpened. Every form of music he touched became a new foundation. Every era built deliberately on the last.
+            </p>
+            <p class="about-para">
+                His own voice sits at the centre. Machine rhythms with human weight. Warm oscillating architecture. Contemporary verse cadences against cinematic structure. Every record produced, mixed, and mastered by his own hand.
+            </p>
+            <p class="about-para">
+                Atmosphere. Image. Emotional gravity. Music made to be felt as much as heard.
+            </p>
+
+            <div class="about-creds">
+                <div class="cred-row">
+                    <span class="cred-key">Origin</span>
+                    <span class="cred-val">Melbourne, Australia</span>
+                </div>
+                <div class="cred-row">
+                    <span class="cred-key">Active Since</span>
+                    <span class="cred-val">2016 — age 12</span>
+                </div>
+                <div class="cred-row">
+                    <span class="cred-key">First Radio</span>
+                    <span class="cred-val">Triple J Unearthed, age 15</span>
+                </div>
+                <div class="cred-row">
+                    <span class="cred-key">Collaborators</span>
+                    <span class="cred-val">Krager, Checkerman (5star) · Throttle · Tom Nethersole</span>
+                </div>
+                <div class="cred-row">
+                    <span class="cred-key">Notable</span>
+                    <span class="cred-val">Produced & mixed for Tom Nethersole — played live at Spilt Milk, Ballarat</span>
+                </div>
+            </div>
+
+            <div class="socials">
+                <a href="https://www.youtube.com/@boypersia" target="_blank" class="social-a">
+                    <span class="arr">→</span> YouTube @boypersia
+                </a>
+                <a href="https://soundcloud.com/boypersia" target="_blank" class="social-a">
+                    <span class="arr">→</span> SoundCloud
+                </a>
+                <a href="https://www.abc.net.au/triplejunearthed/artist/boypersia/" target="_blank" class="social-a">
+                    <span class="arr">→</span> Triple J Unearthed
+                </a>
+                <a href="https://www.instagram.com/boypersiaaa/" target="_blank" rel="noopener" class="social-a">
+                    <span class="arr">→</span> Instagram @boypersiaaa
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-block">
+        <div class="contact-eyebrow">Bookings · Licensing · Press · A&R</div>
+        <a href="mailto:contact@boypersia.com" class="contact-email">contact@boypersia.com</a>
+    </div>
+</section>
+
+<div class="baroque-divider"><div class="baroque-divider-gem">///</div></div>
+
+<!-- ══════════════════════ SIGNAL ══════════════════════ -->
+<section id="signal">
+    <div class="sec-label" data-num="05">
+        <span class="sec-num">05</span>
+        Signal
+    </div>
+
+    <div class="signal-inner">
+        <div>
+            <div class="signal-heading">JOIN<br>THE<br>TRANSMISSION</div>
+            <div class="signal-sub">
+                First access to new beats. First signal when VISIONARY arrives.
+                No noise — only what matters.
+            </div>
+            <div class="signal-stats">
+                <div>
+                    <div class="signal-stat-val">00</div>
+                    <div class="signal-stat-lbl">Beats In Vault</div>
+                </div>
+                <div>
+                    <div class="signal-stat-val">III</div>
+                    <div class="signal-stat-lbl">Current Era</div>
+                </div>
+                <div>
+                    <div class="signal-stat-val">MMXXVI</div>
+                    <div class="signal-stat-lbl">Visionary</div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <form class="signal-form" name="signal" method="POST" data-netlify="true" onsubmit="handleSignalSubmit(event)">
+                <input type="hidden" name="form-name" value="signal">
+                <div class="signal-form-row">
+                    <input type="email" name="email" class="signal-input" placeholder="your@email.com" required>
+                    <button type="submit" class="signal-btn">Access →</button>
+                </div>
+                <div class="signal-note">No noise. Only signals that matter.</div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<div class="baroque-divider"><div class="baroque-divider-gem">///</div></div>
+
+<!-- ══════════════════════ CONTACT ══════════════════════ -->
+<section id="contact">
+    <div class="sec-label" data-num="06">
+        <span class="sec-num">06</span>
+        Contact
+    </div>
+
+    <div class="contact-split">
+        <div class="contact-split-left">
+            <div class="contact-heading">BOOKING<br>PRESS<br>COLLAB</div>
+            <div class="contact-info-stack">
+                <div class="contact-info-row">
+                    <span class="contact-info-lbl">Bookings</span>
+                    <a href="mailto:booking@boypersia.com" class="contact-info-val">booking@boypersia.com</a>
+                </div>
+                <div class="contact-info-row">
+                    <span class="contact-info-lbl">Press / PR</span>
+                    <a href="mailto:press@boypersia.com" class="contact-info-val">press@boypersia.com</a>
+                </div>
+                <div class="contact-info-row">
+                    <span class="contact-info-lbl">Instagram</span>
+                    <a href="https://www.instagram.com/boypersiaaa/" target="_blank" class="contact-info-val">@boypersiaaa</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-split-right">
+            <form id="contact-form-body" class="contact-form" name="contact" method="POST" data-netlify="true" onsubmit="handleContactSubmit(event)">
+                <input type="hidden" name="form-name" value="contact">
+                <input type="hidden" name="subject" id="contact-subject" value="General Inquiry — boypersia">
+
+                <div class="cf-row cf-row-2">
+                    <div class="cf-field">
+                        <label class="cf-lbl" for="contact-name">Name</label>
+                        <input class="cf-input" type="text" id="contact-name" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="cf-field">
+                        <label class="cf-lbl" for="contact-email">Email</label>
+                        <input class="cf-input" type="email" id="contact-email" name="email" placeholder="your@email.com" required>
+                    </div>
+                </div>
+
+                <div class="cf-field">
+                    <label class="cf-lbl" for="contact-role">Role / Purpose</label>
+                    <select class="cf-select" id="contact-role" name="role" onchange="updateContactSubject()">
+                        <option value="booking">Booking</option>
+                        <option value="press">Press / PR</option>
+                        <option value="collab">Collaboration</option>
+                        <option value="licensing">Licensing</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="cf-field">
+                    <label class="cf-lbl" for="contact-message">Message</label>
+                    <textarea class="cf-textarea" id="contact-message" name="message" rows="5" placeholder="What's the transmission?" required></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit-btn">Send Transmission →</button>
+            </form>
+
+            <div class="contact-success" id="contact-success" style="display:none">
+                <div class="contact-success-head">Transmission Received</div>
+                <div class="contact-success-sub">We'll be in contact within 48 hours.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+    <div class="footer-logo">BOYPERSIA</div>
+    <div class="footer-mid">
+        <a href="https://www.instagram.com/boypersiaaa/" target="_blank" rel="noopener" class="footer-ig">@boypersiaaa</a>
+        <span class="footer-sep">·</span>
+        Melbourne, Australia
+    </div>
+    <div class="footer-right">
+        © 2026 boypersia · All production self-made<br>
+        <a href="privacy.html" class="footer-privacy">Privacy · Terms · Cookies</a>
+    </div>
+</footer>
+
+<!-- ══════════════════════ RSVP MODAL ══════════════════════ -->
+<div class="rsvp-overlay" id="rsvp-overlay" onclick="if(event.target===this)closeRSVP()">
+    <div class="rsvp-modal">
+        <div class="modal-titlebar">
+            <span class="modal-titlebar-text">BOYPERSIA — Show Interest</span>
+            <div class="modal-titlebar-x" onclick="closeRSVP()">×</div>
+        </div>
+        <div class="rsvp-body">
+            <div class="rsvp-show-label" id="rsvp-show-label">—</div>
+            <div id="rsvp-form-wrap">
+                <form name="rsvp" method="POST" data-netlify="true" onsubmit="submitRSVP(event)">
+                    <input type="hidden" name="form-name" value="rsvp">
+                    <input type="hidden" name="show" id="rsvp-show-hidden" value="">
+                    <label class="modal-field-lbl">Email for interest list</label>
+                    <input type="email" class="modal-email-input" id="rsvp-email-inp" name="email" placeholder="your@email.com" required>
+                    <button type="submit" class="modal-submit-btn">Register Interest →</button>
+                    <div class="modal-trust">
+                        <span class="modal-trust-icon">■</span>
+                        <span class="modal-trust-text">No spam. You'll only hear about this show.</span>
+                    </div>
+                </form>
+            </div>
+            <div class="rsvp-success" id="rsvp-success" style="display:none">
+                <div class="modal-success-head">Interest Registered</div>
+                <div class="modal-success-sub">You'll be first to know.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════ BID MODAL ══════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal">
+        <div class="modal-titlebar">
+            <span class="modal-titlebar-text">BOYPERSIA_VAULT.EXE — License Request</span>
+            <div class="modal-titlebar-x" onclick="closeModal()">×</div>
+        </div>
+        <button class="modal-x" onclick="closeModal()">×</button>
+        <div class="modal-body">
+            <div class="modal-eyebrow">// Claim Access</div>
+            <div class="modal-beat-name" id="modal-name">—</div>
+            <div class="modal-bid-info" id="modal-info">—</div>
+
+            <div id="modal-form-wrap">
+                <label class="modal-field-lbl" for="bid-amt">Your Valuation (USD)</label>
+                <input type="number" class="modal-num-input" id="bid-amt" placeholder="0">
+
+                <label class="modal-field-lbl" for="bid-handle">Name / Handle</label>
+                <input type="text" class="modal-text-input" id="bid-handle" placeholder="anonymous">
+
+                <label class="modal-field-lbl" for="bid-email">Contact Email *</label>
+                <input type="email" class="modal-email-input" id="bid-email" placeholder="your@email.com">
+
+                <div class="captcha-wrap">
+                    <span class="captcha-prompt">SYS &gt; VERIFY</span>
+                    <span class="captcha-eq" id="captcha-question">— + — =</span>
+                    <input type="number" class="captcha-input" id="captcha-answer" placeholder="?">
+                    <button type="button" class="captcha-refresh" onclick="refreshCaptcha()" title="New question">↺</button>
+                </div>
+
+                <button class="modal-submit-btn" onclick="submitBid()">Submit Access Request →</button>
+
+                <div class="modal-trust">
+                    <span class="modal-trust-icon">■</span>
+                    <span class="modal-trust-text">All bids are binding · Highest valuation at close secures the license · Contact details required for delivery</span>
+                </div>
+            </div>
+
+            <div class="modal-buynow-wrap" id="modal-buynow-wrap">
+                <div class="modal-eyebrow">// Instant Acquisition</div>
+                <div class="modal-beat-name" id="modal-buynow-name">—</div>
+                <div class="modal-buynow-price" id="modal-buynow-price">—</div>
+                <div class="modal-buynow-desc" id="modal-buynow-desc">—</div>
+                <label class="modal-field-lbl" for="buynow-email">Contact Email *</label>
+                <input type="email" class="modal-email-input" id="buynow-email" placeholder="your@email.com">
+                <button class="modal-buynow-confirm" onclick="confirmBuyNow()">Confirm — Claim This License →</button>
+                <button class="modal-buynow-back" onclick="backToBid()">← back to auction</button>
+            </div>
+
+            <div class="modal-success" id="modal-success">
+                <div class="modal-success-head">Access Requested</div>
+                <div class="modal-success-sub" id="modal-success-sub">—</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════ COOKIE NOTICE ══════════════════════ -->
+<div class="cookie-notice" id="cookie-notice">
+    <div class="cookie-text">
+        <strong>This site uses</strong> embedded audio players and analytics.
+        <a href="privacy.html" class="cookie-privacy-link">Learn more →</a>
+    </div>
+    <div class="cookie-actions">
+        <button class="cookie-accept" onclick="acceptCookies()">Accept</button>
+        <button class="cookie-decline" onclick="declineCookies()">Decline</button>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/captcha.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/beats.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/shows.js"></script>
+<script src="js/merch.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/cookie.js"></script>
+<script src="js/main.js"></script>
+<script src="js/oscilloscope.js"></script>
+
+</body>
+</html>
